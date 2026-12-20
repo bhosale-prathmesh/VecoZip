@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' data: https://cdnjs.cloudflare.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <title>VecoZip</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="node_modules/xterm/css/xterm.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/ai-panel.css">
+  <script src="node_modules/xterm/lib/xterm.js"></script>
+  <script src="node_modules/xterm-addon-fit/lib/xterm-addon-fit.js"></script>
+</head>
+
+<body>
+  <div id="app">
+
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <div class="brand-lockup">
+          <div class="brand-icon"><i class="fa-solid fa-file-zipper"></i></div>
+          <span class="brand-name">VecoZip</span>
+        </div>
+        <nav class="menu-items" id="menuItems">
+          <div class="menu-item" data-menu="file">File</div>
+          <div class="menu-item" data-menu="edit">Edit</div>
+          <div class="menu-item" data-menu="view">View</div>
+          <div class="menu-item" data-menu="help">Help</div>
+        </nav>
+      </div>
+
+      <div class="titlebar-center">
+        <div class="titlebar-search" id="titlebarSearch">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="globalSearchInput" placeholder="Search files...">
+        </div>
+      </div>
+
+      <div class="titlebar-right">
+        <div class="icon-btn" title="Settings" id="settingsBtn"><i class="fa-solid fa-gear"></i></div>
+        <div class="window-controls">
+          <div class="win-btn" id="minimizeBtn" title="Minimize"><i class="fa-solid fa-minus"></i></div>
+          <div class="win-btn" id="maximizeBtn" title="Maximize"><i class="fa-regular fa-square"></i></div>
+          <div class="win-btn close-btn" id="closeBtn" title="Close"><i class="fa-solid fa-xmark"></i></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-body">
+
+      <nav class="activitybar" aria-label="Primary">
+        <div class="activitybar-top" id="activityTop">
+          <div class="activity-icon active" data-view="explorer" title="Files"><i class="fa-solid fa-folder-tree"></i>
+          </div>
+          <div class="activity-icon" data-view="search" title="Search"><i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <div class="activity-icon" id="aiActivityIcon" title="AI Assistant"><i class="fa-solid fa-robot"></i>
+          </div>
+        </div>
+        <div class="activitybar-bottom" id="activityBottom">
+          <div class="activity-icon" data-view="settings" title="Settings"><i class="fa-solid fa-sliders"></i></div>
+        </div>
+      </nav>
+
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Files</span>
+          <div class="sidebar-header-actions">
+            <div class="sidebar-action-btn" id="newFileBtn" title="New File"><i class="fa-solid fa-plus"></i></div>
+            <div class="sidebar-action-btn" id="newFolderBtn" title="New Folder"><i class="fa-regular fa-folder"></i>
+            </div>
+            <div class="sidebar-action-btn" id="refreshBtn" title="Refresh"><i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+            <div class="sidebar-action-btn" id="moreBtn" title="More"><i class="fa-solid fa-ellipsis"></i></div>
+          </div>
+        </div>
+
+        <div class="sidebar-content" id="sidebarContent">
+          <div class="section" id="openEditorsSection">
+            <div class="section-header" data-section="openEditors">
+              <i class="fa-solid fa-chevron-down chevron"></i>
+              <span>OPEN FILES</span>
+            </div>
+            <div class="section-body" id="openEditorsList"></div>
+          </div>
+
+          <div class="section" id="projectSection" style="flex:1;">
+            <div class="section-header" data-section="project">
+              <i class="fa-solid fa-chevron-down chevron"></i>
+              <span id="projectName">VECOZIP DEMO</span>
+            </div>
+            <div class="section-body" id="fileTree"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="resizer" id="sidebarResizer"></div>
+
+      <main class="editor-area">
+        <div class="tabbar" id="tabbar"></div>
+
+        <div class="editor-content">
+          <div class="welcome-screen visible" id="welcomeScreen">
+            <div class="welcome-inner">
+              <div class="welcome-logo">
+                <i class="fa-solid fa-file-zipper"></i>
+              </div>
+              <div class="welcome-main">
+                <div class="welcome-title">VecoZip</div>
+                <div class="welcome-sub">Create. Edit. Zip. — your local workspace</div>
+
+                <div class="welcome-col-title">Quick start</div>
+                <div class="welcome-link" data-action="newFile"><i class="fa-solid fa-file-circle-plus"></i><span>New
+                    file</span></div>
+                <div class="welcome-link" data-action="openIndex"><i class="fa-solid fa-folder-open"></i><span>Open demo
+                    project</span></div>
+
+                <div class="welcome-col-title">Tips</div>
+                <p class="welcome-tip">Click files in the sidebar to edit. Right-click for rename or delete.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-editor" id="codeEditor">
+            <div class="current-line-bar" id="currentLineBar"></div>
+            <div class="gutter" id="gutter">
+              <div class="gutter-inner" id="gutterInner"></div>
+            </div>
+            <div class="code-area-wrap">
+              <div class="code-area" id="codeArea"></div>
+              <textarea class="code-input" id="codeInput" spellcheck="false" autocapitalize="off"
+                autocomplete="off"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="terminal-panel-resizer" id="terminalPanelResizer"></div>
+
+        <div class="terminal-panel" id="terminalPanel">
+          <div class="terminal-panel-header">
+            <div class="terminal-tabs" id="terminalTabs"></div>
+            <div class="terminal-panel-actions">
+              <div class="terminal-action-btn" id="terminalNewBtn" title="New Terminal"><i class="fa-solid fa-plus"></i>
+              </div>
+              <div class="terminal-action-btn" id="terminalCloseBtn" title="Close Panel"><i
+                  class="fa-solid fa-xmark"></i></div>
+            </div>
+          </div>
+          <div class="terminal-body" id="terminalBody"></div>
+        </div>
+      </main>
+
+      <div class="resizer" id="aiPanelResizer"></div>
+
+      <aside class="ai-panel" id="aiPanel">
+        <div class="ai-panel-header">
+          <div class="ai-panel-title">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Assistant</span>
+          </div>
+          <div class="ai-panel-actions">
+            <select class="ai-model-select" id="aiModelSelect" title="Model"></select>
+            <select class="ai-voice-select" id="aiVoiceSelect" title="Read-aloud voice / language"></select>
+            <div class="ai-action-btn" id="aiClearBtn" title="Clear chat"><i class="fa-solid fa-trash"></i></div>
+            <div class="ai-action-btn" id="aiCloseBtn" title="Close panel"><i class="fa-solid fa-xmark"></i></div>
+          </div>
+        </div>
+
+        <div class="ai-messages" id="aiMessages">
+          <div class="ai-empty-state" id="aiEmptyState">
+            <i class="fa-solid fa-robot"></i>
+            <p>Ask the local model anything about your code.</p>
+            <span class="ai-empty-hint">Powered by Ollama — runs fully offline.</span>
+          </div>
+        </div>
+
+        <div class="ai-input-area">
+          <textarea class="ai-input" id="aiInput" placeholder="Ask Qwen Coder..." rows="1"></textarea>
+          <div class="ai-input-actions">
+            <div class="ai-send-btn" id="aiSendBtn" title="Send (Enter)"><i class="fa-solid fa-paper-plane"></i></div>
+            <div class="ai-stop-btn" id="aiStopBtn" title="Stop generating" style="display:none;"><i
+                class="fa-solid fa-stop"></i></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="statusbar">
+      <div class="status-left">
+        <div class="status-item status-brand"><i class="fa-solid fa-file-zipper"></i><span>VecoZip</span></div>
+        <div class="status-item" id="projectStatus"><span>vecozip-demo</span></div>
+        <div class="status-item" id="indexingStatus" style="display:none;">
+          <i class="fa-solid fa-spinner fa-spin" id="indexingIcon"></i>
+          <span id="indexingLabel">Indexing...</span>
+          <span class="indexing-stop-btn" id="indexingStopBtn" title="Pause indexing"><i
+              class="fa-solid fa-pause"></i></span>
+        </div>
+      </div>
+      <div class="status-right">
+        <div class="status-item" id="lineColStatus"><span>Ln 1, Col 1</span></div>
+        <div class="status-item"><span>Spaces: 2</span></div>
+        <div class="status-item"><span>UTF-8</span></div>
+        <div class="status-item" id="langModeStatus"><span>Plain Text</span></div>
+        <div class="status-item status-clickable" id="toggleTerminalBtn" title="Toggle Terminal (Ctrl+`)"><i
+            class="fa-solid fa-terminal"></i></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="context-menu" id="fileContextMenu"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+/* ===================== PANEL RESIZER ===================== */
+.resizer{
+  width:4px;
+  cursor:col-resize;
+  flex-shrink:0;
+  background:transparent;
+}
+.resizer:hover{background:var(--accent);}

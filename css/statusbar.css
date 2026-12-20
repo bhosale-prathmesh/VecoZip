@@ -1,0 +1,33 @@
+/* ===================== STATUS BAR ===================== */
+.statusbar{
+  height:26px;
+  min-height:26px;
+  background:var(--bg-statusbar);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 10px;
+  font-size:12px;
+  flex-shrink:0;
+}
+.status-brand{
+  font-weight:600;
+  gap:6px;
+}
+.status-left, .status-right{
+  display:flex;
+  align-items:center;
+  height:100%;
+}
+.status-item{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:0 7px;
+  height:100%;
+  cursor:default;
+  white-space:nowrap;
+}
+.status-item:hover{background:rgba(255,255,255,0.12);}
+.status-item i{font-size:12px;}

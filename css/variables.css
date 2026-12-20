@@ -1,0 +1,27 @@
+:root{
+  --bg-editor:#0d0f14;
+  --bg-sidebar:#13161f;
+  --bg-activitybar:#0a0c10;
+  --bg-titlebar:#0a0c10;
+  --bg-tabbar:#161922;
+  --bg-tab-active:#0d0f14;
+  --bg-tab-inactive:#1a1d28;
+  --bg-statusbar:linear-gradient(90deg, #5b3fd4 0%, #7c5cff 50%, #22d3a7 100%);
+  --text-main:#d4d8e8;
+  --text-dim:#7a8199;
+  --text-bright:#f4f6ff;
+  --border:#252a38;
+  --accent:#7c5cff;
+  --accent-bright:#9d82ff;
+  --accent-mint:#22d3a7;
+  --hover-bg:#1e2230;
+  --selected-bg:#2a2540;
+  --selected-border:#7c5cff;
+  --scrollbar:#3a4055;
+  --gutter-text:#5c637a;
+  --current-line:#161922;
+  --font-ui: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: "Cascadia Code", "SF Mono", Consolas, "Courier New", monospace;
+  --radius:8px;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+}

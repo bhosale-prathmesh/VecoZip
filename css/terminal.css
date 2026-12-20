@@ -1,0 +1,182 @@
+/* Bottom terminal panel — sits inside .editor-area, below the editor,
+   above the statusbar. Hidden by default; toggled via .visible. */
+
+.terminal-panel-resizer {
+    height: 4px;
+    cursor: row-resize;
+    background: transparent;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+}
+
+.terminal-panel-resizer:hover {
+    background: var(--accent);
+    opacity: 0.5;
+}
+
+.terminal-panel {
+    display: none;
+    flex-direction: column;
+    height: 260px;
+    min-height: 120px;
+    background: var(--bg-editor);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.terminal-panel.visible {
+    display: flex;
+}
+
+.terminal-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-tabbar);
+    border-bottom: 1px solid var(--border);
+    height: 34px;
+    flex-shrink: 0;
+    padding: 0 6px 0 0;
+}
+
+.terminal-tabs {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.terminal-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.terminal-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    height: 100%;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    background: var(--bg-tab-inactive);
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.terminal-tab i.fa-terminal {
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+.terminal-tab:hover {
+    background: var(--hover-bg);
+    color: var(--text-main);
+}
+
+.terminal-tab.active {
+    background: var(--bg-tab-active);
+    color: var(--text-bright);
+    box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.terminal-tab.active i.fa-terminal {
+    color: var(--accent-bright);
+}
+
+.terminal-tab-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    margin-left: 2px;
+    color: var(--text-dim);
+}
+
+.terminal-tab-close:hover {
+    background: var(--hover-bg);
+    color: var(--text-bright);
+}
+
+.terminal-tab-close i {
+    font-size: 10px;
+}
+
+.terminal-panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding-right: 4px;
+}
+
+.terminal-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.terminal-action-btn:hover {
+    background: var(--hover-bg);
+    color: var(--text-bright);
+}
+
+.terminal-body {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: var(--bg-editor);
+}
+
+.terminal-instance {
+    position: absolute;
+    inset: 0;
+    padding: 6px 4px 2px 8px;
+    display: none;
+}
+
+.terminal-instance.active {
+    display: block;
+}
+
+/* xterm.js renders its own canvas/DOM inside this container; we only
+   need to make sure it fills the space we give it. */
+.terminal-instance .xterm {
+    height: 100%;
+}
+
+.terminal-instance .xterm-viewport {
+    background-color: transparent !important;
+}
+
+.terminal-error {
+    padding: 16px;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+/* Status bar toggle button (id="toggleTerminalBtn") gets a subtle
+   active state when the panel is open, matching other status items. */
+.status-clickable {
+    cursor: pointer;
+}
+
+.status-clickable:hover {
+    color: var(--text-bright);
+}
+
+.status-clickable.active {
+    color: var(--accent-bright);
+}

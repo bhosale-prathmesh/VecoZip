@@ -1,0 +1,48 @@
+/* ===================== ACTIVITY BAR ===================== */
+.activitybar{
+  width:52px;
+  min-width:52px;
+  background:var(--bg-activitybar);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border-right:1px solid var(--border);
+  padding:8px 0;
+}
+.activitybar-top, .activitybar-bottom{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.activity-icon{
+  width:40px;height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text-dim);
+  font-size:18px;
+  cursor:pointer;
+  position:relative;
+  border-radius:10px;
+  transition:background 0.15s, color 0.15s, transform 0.1s;
+}
+.activity-icon:hover{
+  color:var(--text-bright);
+  background:var(--hover-bg);
+}
+.activity-icon.active{
+  color:var(--text-bright);
+  background:var(--selected-bg);
+  box-shadow:inset 0 0 0 1px rgba(124,92,255,0.35);
+}
+.activity-icon.active::before{
+  content:'';
+  position:absolute;
+  left:-6px;
+  top:10px;
+  bottom:10px;
+  width:3px;
+  border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg, var(--accent), var(--accent-mint));
+}
