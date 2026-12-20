@@ -10,7 +10,7 @@
     "build:installer": "electron-builder --win nsis",
     "build:portable": "electron-builder --win portable"
   },
-  "author": "",
+  "author": "Prathamesh Bhosale",
   "license": "MIT",
   "devDependencies": {
     "electron": "^35.0.0",
